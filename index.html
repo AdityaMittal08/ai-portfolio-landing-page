@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Senior Web Engineer — Interactive Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- canvas for particle background -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <header class="nav">
+    <div class="brand">ENGINEER<span class="hl">.dev</span></div>
+    <nav class="nav-links">
+      <a href="#system">System</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#cases">Cases</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar-glow" id="avatarGlow">
+            <div class="avatar-img" id="avatarImg" role="img" aria-label="Profile image placeholder"></div>
+          </div>
+          <input id="avatarInput" type="file" accept="image/*" class="visually-hidden"/>
+          <button class="btn small" id="uploadBtn">Upload photo</button>
+        </div>
+
+        <h1 class="title">Senior Web Engineer</h1>
+        <p class="subtitle">
+          Designing resilient frontends, systems thinking, motion-led UX, and architecture that scales.
+        </p>
+
+        <div class="badges">
+          <span class="badge">8+ years</span>
+          <span class="badge">FinTech • Healthcare • E-commerce</span>
+          <span class="badge">Open Source · Talks · Articles</span>
+        </div>
+
+        <div class="metrics" id="metrics">
+          <div class="metric" data-target="95">
+            <div class="metric-value">0</div>
+            <div class="metric-label">Lighthouse Avg</div>
+          </div>
+          <div class="metric" data-target="30">
+            <div class="metric-value">0</div>
+            <div class="metric-label">Products Shipped</div>
+          </div>
+          <div class="metric" data-target="6">
+            <div class="metric-value">0</div>
+            <div class="metric-label">Industries</div>
+          </div>
+          <div class="metric" data-target="120">
+            <div class="metric-value">0</div>
+            <div class="metric-label">Repositories</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="live-panel" id="livePanel">
+          <div class="live-header">
+            <h3>Live System</h3>
+            <div class="dot" id="liveDot"></div>
+          </div>
+
+          <div class="live-rows">
+            <div class="live-row" data-label="Perf Budget" data-value="8/10">
+              <div class="label">Perf Budget</div>
+              <div class="value">8/10</div>
+            </div>
+            <div class="live-row" data-label="Design System" data-value="stable">
+              <div class="label">Design System</div>
+              <div class="value">stable</div>
+            </div>
+            <div class="live-row" data-label="CI Status" data-value="passing">
+              <div class="label">CI Status</div>
+              <div class="value">passing</div>
+            </div>
+            <div class="live-row" data-label="Uptime" data-value="99.9%">
+              <div class="label">Uptime</div>
+              <div class="value">99.9%</div>
+            </div>
+          </div>
+
+          <div class="progress" id="progress">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="stack-spark">
+          <h4>Stack Spark</h4>
+          <div id="sparkGrid" class="spark-grid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="panel reveal">
+      <h2>System Metrics</h2>
+      <div class="grid-tiles" id="gridTiles">
+        <!-- Eight tiles; JS will animate them -->
+        <div class="tile">Performance Optimization</div>
+        <div class="tile">Design Systems</div>
+        <div class="tile">Accessibility</div>
+        <div class="tile">Scalability & Caching</div>
+        <div class="tile">Animation Engineering</div>
+        <div class="tile">Developer Experience</div>
+        <div class="tile">Observability</div>
+        <div class="tile">Security & Privacy</div>
+      </div>
+    </section>
+
+    <section id="stack" class="panel reveal">
+      <h2>Technology Stack Matrix</h2>
+      <div class="stack-matrix" id="stackMatrix">
+        <!-- JS will construct an interactive matrix -->
+      </div>
+    </section>
+
+    <section id="experience" class="panel reveal">
+      <h2>Industry Experience Map</h2>
+      <div class="experience-map">
+        <div class="exp-card">FinTech Platforms — Payments, Ledger, KYC</div>
+        <div class="exp-card">Healthcare SaaS — Secure Dashboards</div>
+        <div class="exp-card">E-commerce — High-concurrency Stores</div>
+        <div class="exp-card">Enterprise Analytics — Stream processing UIs</div>
+        <div class="exp-card">Marketing Engines — SEO & Performance</div>
+        <div class="exp-card">Internal Tools — DX, CLI & UIs</div>
+      </div>
+    </section>
+
+    <section id="cases" class="panel reveal">
+      <h2>Selected Case Studies</h2>
+      <div class="cases">
+        <article class="case" data-stats='{"perf":42,"bundle":35}'>
+          <h3>Payment Platform</h3>
+          <p>42% faster load · 35% smaller bundle · 99.9% uptime</p>
+          <div class="case-actions">
+            <button class="btn outline case-open">Open case</button>
+            <button class="btn outline case-chart">View chart</button>
+          </div>
+        </article>
+
+        <article class="case" data-stats='{"a11y":100,"adopt":75}'>
+          <h3>Healthcare Dashboard</h3>
+          <p>WCAG AA · Secure UI · Data-heavy rendering</p>
+          <div class="case-actions">
+            <button class="btn outline case-open">Open case</button>
+            <button class="btn outline case-chart">View chart</button>
+          </div>
+        </article>
+
+        <article class="case" data-stats='{"seo":95,"conv":12}'>
+          <h3>E-commerce Engine</h3>
+          <p>High traffic · Animation-first UX · SEO-optimized</p>
+          <div class="case-actions">
+            <button class="btn outline case-open">Open case</button>
+            <button class="btn outline case-chart">View chart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Frontend Architecture (visualized)</h2>
+      <svg id="archSVG" viewBox="0 0 800 240" class="arch-svg" aria-hidden="true"></svg>
+    </section>
+
+    <section id="contact" class="panel reveal contact-panel">
+      <h2>Contact & Availability</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="muted">Email</p>
+          <a class="link" href="mailto:dev@engineer.dev">dev@engineer.dev</a>
+        </div>
+        <div>
+          <p class="muted">Open to</p>
+          <p>Full-time · Contract · Advisory</p>
+        </div>
+        <div>
+          <p class="muted">Location</p>
+          <p>Remote / India</p>
+        </div>
+      </div>
+      <div class="terminal" id="miniTerminal" aria-hidden="false">
+        <div class="terminal-output" id="termOut"></div>
+        <div class="terminal-input">
+          <input id="termInput" placeholder="type 'help' and press enter" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 Senior Web Engineer</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
